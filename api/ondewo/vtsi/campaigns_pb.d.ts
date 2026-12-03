@@ -90,6 +90,10 @@ export class Campaign extends jspb.Message {
     setCallingWindow(value?: CampaignCallingWindow): Campaign;
     getOutsideCallingWindow(): boolean;
     setOutsideCallingWindow(value: boolean): Campaign;
+    clearOutcomeConfigurationsList(): void;
+    getOutcomeConfigurationsList(): Array<CampaignOutcomeConfiguration>;
+    setOutcomeConfigurationsList(value: Array<CampaignOutcomeConfiguration>): Campaign;
+    addOutcomeConfigurations(value?: CampaignOutcomeConfiguration, index?: number): CampaignOutcomeConfiguration;
 
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Campaign.AsObject;
@@ -126,6 +130,7 @@ export namespace Campaign {
         campaignCallersTruncated: boolean,
         callingWindow?: CampaignCallingWindow.AsObject,
         outsideCallingWindow: boolean,
+        outcomeConfigurationsList: Array<CampaignOutcomeConfiguration.AsObject>,
     }
 }
 
@@ -183,6 +188,185 @@ export namespace CallingWindowSlot {
         dayOfWeek: CallingWindowDayOfWeek,
         startMinute: number,
         endMinute: number,
+    }
+}
+
+export class CampaignOutcomeConfiguration extends jspb.Message { 
+    getDisplayName(): string;
+    setDisplayName(value: string): CampaignOutcomeConfiguration;
+    getAggregation(): CampaignOutcomeAggregation;
+    setAggregation(value: CampaignOutcomeAggregation): CampaignOutcomeConfiguration;
+
+    hasSpecificIntents(): boolean;
+    clearSpecificIntents(): void;
+    getSpecificIntents(): CampaignOutcomeIntents | undefined;
+    setSpecificIntents(value?: CampaignOutcomeIntents): CampaignOutcomeConfiguration;
+
+    hasRegexUserInput(): boolean;
+    clearRegexUserInput(): void;
+    getRegexUserInput(): CampaignOutcomeRegex | undefined;
+    setRegexUserInput(value?: CampaignOutcomeRegex): CampaignOutcomeConfiguration;
+
+    hasRegexBotAnswer(): boolean;
+    clearRegexBotAnswer(): void;
+    getRegexBotAnswer(): CampaignOutcomeRegex | undefined;
+    setRegexBotAnswer(value?: CampaignOutcomeRegex): CampaignOutcomeConfiguration;
+
+    hasMatchedParameterValue(): boolean;
+    clearMatchedParameterValue(): void;
+    getMatchedParameterValue(): CampaignOutcomeParameterValue | undefined;
+    setMatchedParameterValue(value?: CampaignOutcomeParameterValue): CampaignOutcomeConfiguration;
+
+    hasLlmAnalysis(): boolean;
+    clearLlmAnalysis(): void;
+    getLlmAnalysis(): CampaignOutcomeLlmAnalysis | undefined;
+    setLlmAnalysis(value?: CampaignOutcomeLlmAnalysis): CampaignOutcomeConfiguration;
+
+    getRuleCase(): CampaignOutcomeConfiguration.RuleCase;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeConfiguration.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeConfiguration): CampaignOutcomeConfiguration.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeConfiguration, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeConfiguration;
+    static deserializeBinaryFromReader(message: CampaignOutcomeConfiguration, reader: jspb.BinaryReader): CampaignOutcomeConfiguration;
+}
+
+export namespace CampaignOutcomeConfiguration {
+    export type AsObject = {
+        displayName: string,
+        aggregation: CampaignOutcomeAggregation,
+        specificIntents?: CampaignOutcomeIntents.AsObject,
+        regexUserInput?: CampaignOutcomeRegex.AsObject,
+        regexBotAnswer?: CampaignOutcomeRegex.AsObject,
+        matchedParameterValue?: CampaignOutcomeParameterValue.AsObject,
+        llmAnalysis?: CampaignOutcomeLlmAnalysis.AsObject,
+    }
+
+    export enum RuleCase {
+        RULE_NOT_SET = 0,
+        SPECIFIC_INTENTS = 3,
+        REGEX_USER_INPUT = 4,
+        REGEX_BOT_ANSWER = 5,
+        MATCHED_PARAMETER_VALUE = 6,
+        LLM_ANALYSIS = 7,
+    }
+
+}
+
+export class CampaignOutcomeIntents extends jspb.Message { 
+    clearIntentsList(): void;
+    getIntentsList(): Array<CampaignOutcomeIntent>;
+    setIntentsList(value: Array<CampaignOutcomeIntent>): CampaignOutcomeIntents;
+    addIntents(value?: CampaignOutcomeIntent, index?: number): CampaignOutcomeIntent;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeIntents.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeIntents): CampaignOutcomeIntents.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeIntents, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeIntents;
+    static deserializeBinaryFromReader(message: CampaignOutcomeIntents, reader: jspb.BinaryReader): CampaignOutcomeIntents;
+}
+
+export namespace CampaignOutcomeIntents {
+    export type AsObject = {
+        intentsList: Array<CampaignOutcomeIntent.AsObject>,
+    }
+}
+
+export class CampaignOutcomeIntent extends jspb.Message { 
+    getName(): string;
+    setName(value: string): CampaignOutcomeIntent;
+    getDisplayName(): string;
+    setDisplayName(value: string): CampaignOutcomeIntent;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeIntent.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeIntent): CampaignOutcomeIntent.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeIntent, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeIntent;
+    static deserializeBinaryFromReader(message: CampaignOutcomeIntent, reader: jspb.BinaryReader): CampaignOutcomeIntent;
+}
+
+export namespace CampaignOutcomeIntent {
+    export type AsObject = {
+        name: string,
+        displayName: string,
+    }
+}
+
+export class CampaignOutcomeRegex extends jspb.Message { 
+    getPattern(): string;
+    setPattern(value: string): CampaignOutcomeRegex;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeRegex.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeRegex): CampaignOutcomeRegex.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeRegex, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeRegex;
+    static deserializeBinaryFromReader(message: CampaignOutcomeRegex, reader: jspb.BinaryReader): CampaignOutcomeRegex;
+}
+
+export namespace CampaignOutcomeRegex {
+    export type AsObject = {
+        pattern: string,
+    }
+}
+
+export class CampaignOutcomeParameterValue extends jspb.Message { 
+    getContextName(): string;
+    setContextName(value: string): CampaignOutcomeParameterValue;
+    getParameterName(): string;
+    setParameterName(value: string): CampaignOutcomeParameterValue;
+    getParameterValue(): string;
+    setParameterValue(value: string): CampaignOutcomeParameterValue;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeParameterValue.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeParameterValue): CampaignOutcomeParameterValue.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeParameterValue, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeParameterValue;
+    static deserializeBinaryFromReader(message: CampaignOutcomeParameterValue, reader: jspb.BinaryReader): CampaignOutcomeParameterValue;
+}
+
+export namespace CampaignOutcomeParameterValue {
+    export type AsObject = {
+        contextName: string,
+        parameterName: string,
+        parameterValue: string,
+    }
+}
+
+export class CampaignOutcomeLlmAnalysis extends jspb.Message { 
+    getCcaiServiceName(): string;
+    setCcaiServiceName(value: string): CampaignOutcomeLlmAnalysis;
+    getLlmPrompt(): string;
+    setLlmPrompt(value: string): CampaignOutcomeLlmAnalysis;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CampaignOutcomeLlmAnalysis.AsObject;
+    static toObject(includeInstance: boolean, msg: CampaignOutcomeLlmAnalysis): CampaignOutcomeLlmAnalysis.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CampaignOutcomeLlmAnalysis, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CampaignOutcomeLlmAnalysis;
+    static deserializeBinaryFromReader(message: CampaignOutcomeLlmAnalysis, reader: jspb.BinaryReader): CampaignOutcomeLlmAnalysis;
+}
+
+export namespace CampaignOutcomeLlmAnalysis {
+    export type AsObject = {
+        ccaiServiceName: string,
+        llmPrompt: string,
     }
 }
 
@@ -1563,4 +1747,12 @@ export enum StreamEndReason {
     STREAM_END_REASON_SUBSCRIPTION_DISABLED = 4,
     STREAM_END_REASON_PROJECT_DELETED = 5,
     STREAM_END_REASON_SERVER_SHUTDOWN = 6,
+}
+
+export enum CampaignOutcomeAggregation {
+    CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED = 0,
+    CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE = 1,
+    CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN = 2,
+    CAMPAIGN_OUTCOME_AGGREGATION_SUM = 3,
+    CAMPAIGN_OUTCOME_AGGREGATION_COUNT = 4,
 }
